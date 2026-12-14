@@ -1,0 +1,1038 @@
+<!DOCTYPE html>
+<html lang="zh-HK">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>折舊計算互動練習 | Depreciation Mathematics Quiz</title>
+  
+  <!-- KaTeX CSS & JS for standard mathematical typesetting -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/contrib/auto-render.min.js" onload="renderMathInElement(document.body, { delimiters: [{left: '$$', right: '$$', display: true}, {left: '$', right: '$', display: false}] });"></script>
+
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      line-height: 1.6;
+      background-color: #f8fafc;
+      color: #1e293b;
+      padding: 24px 16px;
+    }
+    .container {
+      max-width: 840px;
+      margin: 0 auto;
+      background: #ffffff;
+      padding: 36px 32px;
+      border-radius: 16px;
+      box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.05), 0 8px 10px -6px rgba(0, 0, 0, 0.03);
+    }
+    h1 {
+      text-align: center;
+      color: #0f172a;
+      font-size: 1.85rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+    .subtitle {
+      text-align: center;
+      font-size: 1.05rem;
+      color: #64748b;
+      margin-bottom: 28px;
+    }
+    
+    /* Start Screen */
+    #start-screen {
+      text-align: center;
+      padding: 32px 16px;
+    }
+    .selectors-card {
+      display: inline-flex;
+      flex-direction: column;
+      gap: 16px;
+      background-color: #f1f5f9;
+      padding: 24px;
+      border-radius: 12px;
+      margin-bottom: 28px;
+      text-align: left;
+      min-width: 320px;
+    }
+    .select-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .select-group label {
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: #334155;
+    }
+    .select-group select {
+      padding: 10px 14px;
+      border-radius: 8px;
+      border: 1.5px solid #cbd5e1;
+      font-size: 1rem;
+      background-color: #fff;
+      color: #0f172a;
+      cursor: pointer;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+    .select-group select:focus {
+      border-color: #2563eb;
+    }
+    .start-btn {
+      padding: 14px 36px;
+      font-size: 1.15rem;
+      font-weight: 600;
+      color: #ffffff;
+      background-color: #2563eb;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      box-shadow: 0 4px 12px rgba(37, 99, 235, 0.25);
+    }
+    .start-btn:hover {
+      background-color: #1d4ed8;
+      transform: translateY(-1px);
+    }
+
+    /* Quiz Screen */
+    #quiz-screen {
+      display: none;
+    }
+    .quiz-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background-color: #f8fafc;
+      border: 1px solid #e2e8f0;
+      padding: 14px 20px;
+      border-radius: 10px;
+      margin-bottom: 24px;
+      font-weight: 600;
+      font-size: 0.95rem;
+    }
+    #timer-display {
+      color: #dc2626;
+      font-family: monospace;
+      font-size: 1.1rem;
+    }
+    
+    /* Grade Banner */
+    #score-banner {
+      display: none;
+      text-align: center;
+      padding: 24px 20px;
+      border-radius: 12px;
+      margin-bottom: 28px;
+      font-size: 1.25rem;
+      font-weight: 700;
+    }
+    .grade-good { background-color: #dcfce7; color: #15803d; border: 1.5px solid #86efac; }
+    .grade-nice { background-color: #e0f2fe; color: #0369a1; border: 1.5px solid #7dd3fc; }
+    .grade-ok { background-color: #fef9c3; color: #a16207; border: 1.5px solid #fde047; }
+    .grade-tryagain { background-color: #fee2e2; color: #b91c1c; border: 1.5px solid #fca5a5; }
+    .restart-btn {
+      margin-top: 14px;
+      padding: 8px 20px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      background-color: #0f172a;
+      color: #fff;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      display: inline-block;
+    }
+    .restart-btn:hover {
+      background-color: #334155;
+    }
+
+    /* Question Cards */
+    .question-card {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 22px;
+      margin-bottom: 24px;
+      transition: border-color 0.2s;
+    }
+    .question-card:hover {
+      border-color: #cbd5e1;
+    }
+    .question-title {
+      font-weight: 600;
+      font-size: 1.05rem;
+      margin-bottom: 14px;
+      color: #0f172a;
+    }
+    .scenario-header {
+      background-color: #f8fafc;
+      border-left: 4px solid #3b82f6;
+      padding: 14px 16px;
+      border-radius: 4px 8px 8px 4px;
+      margin-bottom: 16px;
+      font-size: 0.98rem;
+      color: #334155;
+    }
+
+    /* Options for MCQs */
+    .options-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+    .option-label {
+      display: flex;
+      align-items: center;
+      padding: 12px 16px;
+      background-color: #f8fafc;
+      border: 1.5px solid #e2e8f0;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 0.95rem;
+      transition: all 0.15s ease;
+    }
+    .option-label:hover {
+      background-color: #f1f5f9;
+      border-color: #cbd5e1;
+    }
+    .option-label input[type="radio"] {
+      margin-right: 12px;
+      width: 18px;
+      height: 18px;
+      accent-color: #2563eb;
+    }
+
+    /* Sub-parts for Structural Questions */
+    .sub-part {
+      border-top: 1px dashed #cbd5e1;
+      padding-top: 16px;
+      margin-top: 16px;
+    }
+    .sub-part:first-of-type {
+      border-top: none;
+      padding-top: 0;
+      margin-top: 0;
+    }
+    .sub-title {
+      font-weight: 600;
+      font-size: 0.98rem;
+      margin-bottom: 10px;
+      color: #1e293b;
+    }
+
+    /* Input & Buttons */
+    .input-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+    }
+    .input-row input[type="text"] {
+      padding: 8px 14px;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 6px;
+      font-size: 1rem;
+      width: 180px;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+    .input-row input[type="text"]:focus {
+      border-color: #2563eb;
+    }
+    .submit-btn {
+      padding: 8px 16px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      background-color: #0284c7;
+      color: #ffffff;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: background-color 0.2s;
+    }
+    .submit-btn:hover {
+      background-color: #0369a1;
+    }
+    .submit-btn:disabled, .input-row input:disabled, .option-label input:disabled {
+      cursor: not-allowed;
+      opacity: 0.65;
+    }
+
+    /* Feedback & Steps */
+    .feedback {
+      margin-top: 8px;
+      font-weight: 600;
+      font-size: 0.92rem;
+    }
+    .feedback.correct {
+      color: #15803d;
+    }
+    .feedback.incorrect {
+      color: #b91c1c;
+    }
+    .steps {
+      display: none;
+      margin-top: 12px;
+      padding: 12px 16px;
+      background-color: #f8fafc;
+      border-left: 3.5px solid #64748b;
+      border-radius: 0 6px 6px 0;
+      font-size: 0.92rem;
+      color: #334155;
+      line-height: 1.6;
+    }
+
+    /* Main Quiz Submit Button */
+    .finish-section {
+      text-align: center;
+      margin-top: 36px;
+      padding-top: 24px;
+      border-top: 1px solid #e2e8f0;
+    }
+    #finish-btn {
+      padding: 14px 40px;
+      font-size: 1.15rem;
+      font-weight: 600;
+      color: #ffffff;
+      background-color: #16a34a;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: background-color 0.2s;
+      box-shadow: 0 4px 10px rgba(22, 163, 74, 0.25);
+    }
+    #finish-btn:hover:not(:disabled) {
+      background-color: #15803d;
+    }
+    #finish-btn:disabled {
+      background-color: #94a3b8;
+      box-shadow: none;
+      cursor: not-allowed;
+    }
+
+    @media (max-width: 640px) {
+      .container {
+        padding: 24px 16px;
+      }
+      .input-row input[type="text"] {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <h1 id="app-title">折舊計算互動練習</h1>
+  <div class="subtitle" id="app-subtitle">主題：折舊法與公式計算 (堂課 6)</div>
+
+  <!-- START SCREEN -->
+  <div id="start-screen">
+    <div class="selectors-card">
+      <div class="select-group">
+        <label for="lang-select" id="lbl-lang">選擇語言 (Language):</label>
+        <select id="lang-select" onchange="changeLanguage(this.value)">
+          <option value="zh" selected>繁體中文 (Traditional Chinese)</option>
+          <option value="en">English</option>
+        </select>
+      </div>
+      <div class="select-group">
+        <label for="mode-select" id="lbl-mode">選擇練習模式 (Mode):</label>
+        <select id="mode-select">
+          <option value="exercise" selected>練習模式 (即時回饋與詳解)</option>
+          <option value="quiz">測驗模式 (全部完成後統一評級)</option>
+        </select>
+      </div>
+    </div>
+    <div>
+      <button class="start-btn" id="start-btn" onclick="startQuiz()">開始練習</button>
+    </div>
+  </div>
+
+  <!-- QUIZ SCREEN -->
+  <div id="quiz-screen">
+    <div class="quiz-header">
+      <div><span id="lbl-progress">進度</span>: <span id="progress-text">0 / 27 完成</span></div>
+      <div id="timer-display">時間: 0秒</div>
+    </div>
+
+    <!-- Final Grade Banner -->
+    <div id="score-banner"></div>
+
+    <!-- QUESTIONS CONTAINER (Rendered dynamically) -->
+    <div id="questions-container"></div>
+
+    <!-- Complete Quiz Button -->
+    <div class="finish-section">
+      <button id="finish-btn" onclick="finishQuiz()">完成測驗並獲取成績</button>
+    </div>
+  </div>
+</div>
+
+<script>
+  let currentLang = 'zh';
+  let currentMode = 'exercise';
+  let timerInterval = null;
+  let secondsElapsed = 0;
+  let score = 0;
+  let answeredKeys = new Set();
+  const totalItems = 27; // 8 MCQ + 19 Structural Sub-parts
+
+  // Secure Correct Answers Lookup Table
+  const quizAnswers = {
+    1: "B",
+    2: "B",
+    3: "B",
+    4: "C",
+    5: "A",
+    6: "B",
+    7: "B",
+    8: "A",
+    "9a": "36000",
+    "9b": "15",
+    "9c": "132000",
+    "10a": "2000",
+    "10b": "10",
+    "11a": "150000",
+    "11b": "968000",
+    "11c": "116160",
+    "12a": "20",
+    "12b": "3277",
+    "12c": "3123",
+    "13a": "27000",
+    "13b": "19683",
+    "13c": "10317",
+    "14a": "16000",
+    "14b": "20",
+    "14c": "16000",
+    "14d": "32768",
+    "15a": "451250",
+    "15b": "407253",
+    "15c": "366528",
+    "16a": "200000",
+    "16b": "65536",
+    "16c": "67.2"
+  };
+
+  // Full Bilingual Content Dictionary
+  const content = {
+    zh: {
+      appTitle: "折舊計算互動練習",
+      appSubtitle: "主題：折舊法與公式計算 (堂課 6)",
+      lblLang: "選擇語言 (Language):",
+      lblMode: "選擇練習模式 (Mode):",
+      modeExercise: "練習模式 (即時回饋與詳解)",
+      modeQuiz: "測驗模式 (全部完成後統一評級)",
+      startBtn: "開始練習",
+      lblProgress: "進度",
+      timeLabel: "時間",
+      secLabel: "秒",
+      finishBtn: "完成測驗並獲取成績",
+      submitItem: "提交答案",
+      correctText: "✓ 正確！",
+      incorrectText: "✗ 不正確。",
+      emptyAlert: "請在提交前輸入或選擇答案。",
+      unitDollars: "元 ($)",
+      unitPercent: "%",
+      stepsPrefix: "計算步驟詳解：",
+      restartBtn: "重新挑戰 🔄",
+      grades: {
+        good: "優秀 (Good)",
+        nice: "很好 (Nice)",
+        ok: "一般 (OK)",
+        tryagain: "再試一次 (Try Again)"
+      },
+      mcqQuestions: [
+        {
+          id: 1,
+          q: "一部原值為 $18,000 的手提電腦，每年以直線折舊法折舊 $2,250。求 4 年後該部電腦的剩餘價值。",
+          options: ["$10,125", "$9,000", "$8,500", "$6,750"],
+          keys: ["A", "B", "C", "D"],
+          steps: "4 年後的價值 = 原值 - (年折舊額 $\\times$ 年數)<br>$= 18000 - (2250 \\times 4) = 18000 - 9000 = \\$9,000$。"
+        },
+        {
+          id: 2,
+          q: "一部機器在第 1 年初的價值為 $120,000，第 4 年底的帳面價值為 $48,000。若該機器採用直線折舊法（每年折舊金額固定），求其每年的折舊金額。",
+          options: ["$15,000", "$18,000", "$24,000", "$30,000"],
+          keys: ["A", "B", "C", "D"],
+          steps: "4 年總折舊額 $= 120000 - 48000 = \\$72,000$。<br>每年折舊金額 $= 72000 \\div 4 = \\$18,000$。"
+        },
+        {
+          id: 3,
+          q: "某款智能手錶現時售價為 $4,000，若每年以加速折舊法折舊 20%。求 2 年後該手錶的價值。",
+          options: ["$2,400", "$2,560", "$3,200", "$1,600"],
+          keys: ["A", "B", "C", "D"],
+          steps: "利用加速折舊公式：$P(1 - r\\%)^n = 4000 \\times (1 - 0.20)^2 = 4000 \\times 0.64 = \\$2,560$。"
+        },
+        {
+          id: 4,
+          q: "一部平板電腦在 3 年前的價值為 $P$。若其價值每年按加速折舊法減少 15%，現時的價值為 $4,913。求 $P$ 的值。",
+          options: ["$6,000", "$7,000", "$8,000", "$9,200"],
+          keys: ["A", "B", "C", "D"],
+          steps: "$P(1 - 0.15)^3 = 4913 \\implies P(0.85)^3 = 4913 \\implies P \\times 0.614125 = 4913 \\implies P = \\$8,000$。"
+        },
+        {
+          id: 5,
+          q: "某款相機在 2021 年售價為 $5,000，2022 年售價為 $4,250。若往後每年的折舊率保持不變，求 2024 年該相機的售價（準確至最接近的元）。",
+          options: ["$3,071", "$3,250", "$2,750", "$3,500"],
+          keys: ["A", "B", "C", "D"],
+          steps: "折舊率 $r\\% = \\frac{5000 - 4250}{5000} = 15\\%$。<br>2024 年為 3 年後 ($n=3$)：售價 $= 5000 \\times (1 - 0.15)^3 = 5000 \\times 0.614125 = \\$3,070.625 \\approx \\$3,071$。"
+        },
+        {
+          id: 6,
+          q: "一台伺服器原值 $50,000，每年加速折舊率為 $R\%$。已知 2 年後該伺服器的新值為 $32,000。求 $R$ 的值。",
+          options: ["18", "20", "22", "25"],
+          keys: ["A", "B", "C", "D"],
+          steps: "$50000(1 - R\\%)^2 = 32000 \\implies (1 - R\\%)^2 = \\frac{32000}{50000} = 0.64 \\implies 1 - R\\% = 0.8 \\implies R = 20$。"
+        },
+        {
+          id: 7,
+          q: "一部航拍機現值 $12,500，價值每半年折舊 8%。求 1 年後（即 2 個半年期後）該航拍機的價值。",
+          options: ["$10,500", "$10,580", "$11,000", "$11,500"],
+          keys: ["A", "B", "C", "D"],
+          steps: "期數 $n = 2$。新值 $= 12500 \\times (1 - 0.08)^2 = 12500 \\times 0.92^2 = 12500 \\times 0.8464 = \\$10,580$。"
+        },
+        {
+          id: 8,
+          q: "公司以 $80,000 購入一部伺服器。若採用直線折舊法，每年折舊額固定為 $10,000；若採用加速折舊法，每年按期初帳面價值折舊 15%。求在第 3 年年底，兩種方法下該伺服器價值的差額（準確至最接近的元）。",
+          options: ["$870", "$1,250", "$1,870", "$2,130"],
+          keys: ["A", "B", "C", "D"],
+          steps: "直線折舊 3 年後價值 $= 80000 - (10000 \\times 3) = \\$50,000$。<br>加速折舊 3 年後價值 $= 80000 \\times (1 - 0.15)^3 = 80000 \\times 0.614125 = \\$49,130$。<br>差額 $= 50000 - 49130 = \\$870$。"
+        }
+      ],
+      structuralQuestions: [
+        {
+          id: 9,
+          scenario: "陳先生購入一輛七人客車作接載用途，現時新車出廠價值為 $240,000。預計該客車使用 5 年後的剩餘價值為 $60,000。",
+          parts: [
+            { id: "9a", label: "(a) 若以直線折舊法計算，求客車每年的折舊金額 ($)。", steps: "每年折舊金額 $= \\frac{240000 - 60000}{5} = \\frac{180000}{5} = 36000$ 元。" },
+            { id: "9b", label: "(b) 求該客車相對於原值的年折舊率 (%)。", steps: "年折舊率 $= \\frac{36000}{240000} \\times 100\\% = 15\\%$。" },
+            { id: "9c", label: "(c) 求該客車在購入 3 年後的價值 ($)。", steps: "3 年後價值 $= 240000 - (36000 \\times 3) = 240000 - 108000 = 132000$ 元。" }
+          ]
+        },
+        {
+          id: 10,
+          scenario: "一部高性能電競電腦在 3 年前購入，現時已知不同的折舊估算：",
+          parts: [
+            { id: "10a", label: "(a) 若電腦三年前價值為 $16,000，現時價值為 $10,000，且採用直線折舊法，求每年的折舊金額 ($)。", steps: "每年折舊金額 $= \\frac{16000 - 10000}{3} = \\frac{6000}{3} = 2000$ 元。" },
+            { id: "10b", label: "(b) 若電腦三年前價值為 $16,000，現時價值為 $11,664，且採用加速折舊法，求每年的固定折舊率 R (%)。", steps: "$16000 \\times (1 - R\\%)^3 = 11664 \\implies (1 - R\\%)^3 = 0.729 \\implies 1 - R\\% = 0.9 \\implies R = 10$。" }
+          ]
+        },
+        {
+          id: 11,
+          scenario: "一輛豪華超級電動跑車出廠時原值為 $1,250,000。車行估計該跑車往後每年按固定折舊率 12% 加速折舊。",
+          parts: [
+            { id: "11a", label: "(a) 求該跑車在出廠 1 年後的折舊金額 ($)。", steps: "第 1 年折舊金額 $= 1250000 \\times 12\\% = 150000$ 元。" },
+            { id: "11b", label: "(b) 求該跑車在出廠 2 年後的價值 ($)。", steps: "2 年後價值 $= 1250000 \\times (1 - 0.12)^2 = 968000$ 元。" },
+            { id: "11c", label: "(c) 求出廠後第 3 年該年內的單年折舊金額 ($)（準確至最接近的元）。", steps: "第 3 年折舊額 $= 2 \\text{ 年後價值} \\times 12\\% = 968000 \\times 0.12 = 116160$ 元。" }
+          ]
+        },
+        {
+          id: 12,
+          scenario: "某電子商店推出最新款智能電話，2022 年開賣時售價為 $6,400，2023 年售價下調至 $5,120。",
+          parts: [
+            { id: "12a", label: "(a) 求 2022 年至 2023 年該電話價格下降的折舊率 (%)。", steps: "折舊率 $= \\frac{6400 - 5120}{6400} \\times 100\\% = 20\\%$。" },
+            { id: "12b", label: "(b) 若手提電話往後每年的折舊率保持不變，求該款電話於 2025 年的售價 ($)（取最接近整數）。", steps: "2022 至 2025 為 3 年：售價 $= 6400 \\times (1 - 0.20)^3 = 6400 \\times 0.512 = 3276.8 \\approx 3277$ 元。" },
+            { id: "12c", label: "(c) 求由 2022 年至 2025 年這三年間的總折舊金額 ($)（取最接近整數）。", steps: "總折舊金額 $= 6400 - 3277 = 3123$ 元。" }
+          ]
+        },
+        {
+          id: 13,
+          scenario: "一部高階單鏡反光相機在 2024 年初的原值為 $30,000。由於電子技術升級，其價值每半年以加速折舊法減少 10%。",
+          parts: [
+            { id: "13a", label: "(a) 求半年後該相機的價值 ($)。", steps: "半年後價值 $= 30000 \\times (1 - 0.10) = 27000$ 元。" },
+            { id: "13b", label: "(b) 求兩年後（經過 4 個半年期）該相機的價值 ($)（取最接近整數）。", steps: "2 年共 4 期：新值 $= 30000 \\times (1 - 0.10)^4 = 30000 \\times 0.6561 = 19683$ 元。" },
+            { id: "13c", label: "(c) 求這兩年期間該相機的總累計折舊金額 ($)。", steps: "總折舊金額 $= 30000 - 19683 = 10317$ 元。" }
+          ]
+        },
+        {
+          id: 14,
+          scenario: "一間貿易公司以 $80,000 購入一部多功能彩色影印機，一年後其二手估值為 $64,000。",
+          parts: [
+            { id: "14a", label: "(a) 求首年的折舊金額 ($)。", steps: "首年折舊金額 $= 80000 - 64000 = 16000$ 元。" },
+            { id: "14b", label: "(b) 求首年的折舊率 (%)。", steps: "首年折舊率 $= \\frac{16000}{80000} \\times 100\\% = 20\\%$。" },
+            { id: "14c", label: "(c) 若採用直線折舊法（每年折舊額固定為 $16,000），求購入 4 年後的價值 ($)。", steps: "4 年後價值 $= 80000 - (16000 \\times 4) = 80000 - 64000 = 16000$ 元。" },
+            { id: "14d", label: "(d) 若採用加速折舊法（每年固定折舊 20%），求購入 4 年後的價值 ($)（取最接近整數）。", steps: "4 年後價值 $= 80000 \\times (1 - 0.20)^4 = 80000 \\times 0.4096 = 32768$ 元。" }
+          ]
+        },
+        {
+          id: 15,
+          scenario: "某工廠添置一部價值 $500,000 的全自動機器。首年內每季度（每 3 個月）折舊 5%；首年後改為每年折舊 10%。",
+          parts: [
+            { id: "15a", label: "(a) 求購入 6 個月後（即 2 個季度後）該機器的價值 ($)。", steps: "6 個月 (2 季) 價值 $= 500000 \\times (1 - 0.05)^2 = 500000 \\times 0.9025 = 451250$ 元。" },
+            { id: "15b", label: "(b) 求購入 1 年後（即 4 個季度後）該機器的價值 ($)（取最接近整數）。", steps: "1 年 (4 季) 價值 $= 500000 \\times (1 - 0.05)^4 = 500000 \\times 0.81450625 = 407253.125 \\approx 407253$ 元。" },
+            { id: "15c", label: "(c) 求購入 2 年後該機器的價值 ($)（取最接近整數）。", steps: "第 2 年按 10% 折舊：價值 $= 407253.125 \\times (1 - 0.10) = 366527.8125 \\approx 366528$ 元。" }
+          ]
+        },
+        {
+          id: 16,
+          scenario: "何先生目前的私家車二手估值為 $102,400。已知該車在過往 3 年內，每年按加速折舊法固定折舊 20%。",
+          parts: [
+            { id: "16a", label: "(a) 求何先生 3 年前購入該私家車時的原值 ($)。", steps: "$P(1 - 0.20)^3 = 102400 \\implies P(0.512) = 102400 \\implies P = 200000$ 元。" },
+            { id: "16b", label: "(b) 若由現時起再過 2 年，每年折舊率仍為 20%，求 2 年後的二手價值 ($)。", steps: "2 年後價值 $= 102400 \\times (1 - 0.20)^2 = 102400 \\times 0.64 = 65536$ 元。" },
+            { id: "16c", label: "(c) 計算該車由新車原值至 5 年後的總累計折舊百分率 (%)（準確至一位小數）。", steps: "5 年總折舊額 $= 200000 - 65536 = 134464$ 元。<br>總累計折舊率 $= \\frac{134464}{200000} \\times 100\\% = 67.2\\%$。" }
+          ]
+        }
+      ]
+    },
+    en: {
+      appTitle: "Depreciation Mathematics Quiz",
+      appSubtitle: "Topic: Methods and Formulae of Depreciation (Lesson 6)",
+      lblLang: "Select Language:",
+      lblMode: "Select Mode:",
+      modeExercise: "Exercise Mode (Instant Feedback & Steps)",
+      modeQuiz: "Quiz Mode (Submit Once at the End)",
+      startBtn: "Start Quiz",
+      lblProgress: "Progress",
+      timeLabel: "Time",
+      secLabel: "s",
+      finishBtn: "Complete Quiz & Get Grade",
+      submitItem: "Submit Answer",
+      correctText: "✓ Correct!",
+      incorrectText: "✗ Incorrect.",
+      emptyAlert: "Please enter or select an answer before submitting.",
+      unitDollars: "Dollars ($)",
+      unitPercent: "%",
+      stepsPrefix: "Step-by-step Solution:",
+      restartBtn: "Restart Quiz 🔄",
+      grades: {
+        good: "Good",
+        nice: "Nice",
+        ok: "OK",
+        tryagain: "Try Again"
+      },
+      mcqQuestions: [
+        {
+          id: 1,
+          q: "A laptop with an original value of $18,000 depreciates by $2,250 each year using the straight-line method. Find its remaining value after 4 years.",
+          options: ["$10,125", "$9,000", "$8,500", "$6,750"],
+          keys: ["A", "B", "C", "D"],
+          steps: "Value after 4 years = Original value - (Annual depreciation $\\times$ years)<br>$= 18000 - (2250 \\times 4) = 18000 - 9000 = \\$9,000$."
+        },
+        {
+          id: 2,
+          q: "A machine has a book value of $120,000 at the beginning of Year 1 and $48,000 at the end of Year 4. If straight-line depreciation is used, find the constant annual depreciation amount.",
+          options: ["$15,000", "$18,000", "$24,000", "$30,000"],
+          keys: ["A", "B", "C", "D"],
+          steps: "Total depreciation in 4 years $= 120000 - 48000 = \\$72,000$.<br>Annual depreciation amount $= 72000 \\div 4 = \\$18,000$."
+        },
+        {
+          id: 3,
+          q: "A smartwatch costs $4,000 currently. If it depreciates by 20% each year under reducing balance method, find its value after 2 years.",
+          options: ["$2,400", "$2,560", "$3,200", "$1,600"],
+          keys: ["A", "B", "C", "D"],
+          steps: "Formula: $P(1 - r\\%)^n = 4000 \\times (1 - 0.20)^2 = 4000 \\times 0.64 = \\$2,560$."
+        },
+        {
+          id: 4,
+          q: "The value of a tablet was $P$ three years ago. If its value decreased at 15% per year, and its current value is $4,913, find $P$.",
+          options: ["$6,000", "$7,000", "$8,000", "$9,200"],
+          keys: ["A", "B", "C", "D"],
+          steps: "$P(1 - 0.15)^3 = 4913 \\implies P(0.85)^3 = 4913 \\implies P \\times 0.614125 = 4913 \\implies P = \\$8,000$."
+        },
+        {
+          id: 5,
+          q: "A camera sold for $5,000 in 2021 and $4,250 in 2022. If the annual rate of depreciation remains constant, find its price in 2024 (correct to the nearest dollar).",
+          options: ["$3,071", "$3,250", "$2,750", "$3,500"],
+          keys: ["A", "B", "C", "D"],
+          steps: "Depreciation rate $r\\% = \\frac{5000 - 4250}{5000} = 15\\%$.<br>In 2024 ($n=3$ years from 2021): Value $= 5000 \\times (1 - 0.15)^3 = 5000 \\times 0.614125 = \\$3,070.625 \\approx \\$3,071$."
+        },
+        {
+          id: 6,
+          q: "A server has an original value of $50,000 and depreciates at $R\\%$ annually. If its value after 2 years is $32,000, find $R$.",
+          options: ["18", "20", "22", "25"],
+          keys: ["A", "B", "C", "D"],
+          steps: "$50000(1 - R\\%)^2 = 32000 \\implies (1 - R\\%)^2 = \\frac{32000}{50000} = 0.64 \\implies 1 - R\\% = 0.8 \\implies R = 20$."
+        },
+        {
+          id: 7,
+          q: "A drone is currently valued at $12,500. Its value depreciates by 8% every half-year. Find its value after 1 year (2 half-year periods).",
+          options: ["$10,500", "$10,580", "$11,000", "$11,500"],
+          keys: ["A", "B", "C", "D"],
+          steps: "Periods $n = 2$. New value $= 12500 \\times (1 - 0.08)^2 = 12500 \\times 0.92^2 = 12500 \\times 0.8464 = \\$10,580$."
+        },
+        {
+          id: 8,
+          q: "A company bought a server for $80,000. Under straight-line method, annual depreciation is $10,000. Under reducing balance method, annual depreciation is 15%. Find the difference in book value after 3 years (to the nearest dollar).",
+          options: ["$870", "$1,250", "$1,870", "$2,130"],
+          keys: ["A", "B", "C", "D"],
+          steps: "Straight-line value $= 80000 - (10000 \\times 3) = \\$50,000$.<br>Reducing balance value $= 80000 \\times (1 - 0.15)^3 = \\$49,130$.<br>Difference $= 50000 - 49130 = \\$870$."
+        }
+      ],
+      structuralQuestions: [
+        {
+          id: 9,
+          scenario: "Mr. Chan purchased a 7-seater van for $240,000. The estimated scrap value after 5 years is $60,000.",
+          parts: [
+            { id: "9a", label: "(a) Using the straight-line method, find the annual depreciation amount ($).", steps: "Annual depreciation $= \\frac{240000 - 60000}{5} = \\frac{180000}{5} = 36000$." },
+            { id: "9b", label: "(b) Find the annual straight-line depreciation rate relative to original cost (%).", steps: "Rate $= \\frac{36000}{240000} \\times 100\\% = 15\\%$." },
+            { id: "9c", label: "(c) Find the value of the van 3 years after purchase ($).", steps: "Value after 3 years $= 240000 - (36000 \\times 3) = 132000$." }
+          ]
+        },
+        {
+          id: 10,
+          scenario: "A high-end gaming PC was purchased 3 years ago. Consider the two depreciation scenarios below:",
+          parts: [
+            { id: "10a", label: "(a) If cost was $16,000, current value is $10,000, and straight-line method is used, find the annual depreciation ($).", steps: "Annual depreciation $= \\frac{16000 - 10000}{3} = \\frac{6000}{3} = 2000$." },
+            { id: "10b", label: "(b) If cost was $16,000, current value is $11,664, and reducing balance method is used, find the annual rate R (%).", steps: "$16000 \\times (1 - R\\%)^3 = 11664 \\implies (1 - R\\%)^3 = 0.729 \\implies 1 - R\\% = 0.9 \\implies R \\% = 10\\%$." }
+          ]
+        },
+        {
+          id: 11,
+          scenario: "A luxury sports electric car has an original price of $1,250,000. It is expected to depreciate at a constant reducing rate of 12% per year.",
+          parts: [
+            { id: "11a", label: "(a) Find the depreciation amount in Year 1 ($).", steps: "Year 1 depreciation $= 1250000 \\times 12\\% = 150000$." },
+            { id: "11b", label: "(b) Find the car's value after 2 years ($).", steps: "Value after 2 years $= 1250000 \\times (1 - 0.12)^2 = 968000$." },
+            { id: "11c", label: "(c) Find the single-year depreciation amount during the 3rd year ($) (to nearest dollar).", steps: "Year 3 depreciation $= 968000 \\times 12\\% = 116160$." }
+          ]
+        },
+        {
+          id: 12,
+          scenario: "A retail store launched a new smartphone at $6,400 in 2022. The price decreased to $5,120 in 2023.",
+          parts: [
+            { id: "12a", label: "(a) Find the annual depreciation rate from 2022 to 2023 (%).", steps: "Depreciation rate $= \\frac{6400 - 5120}{6400} \\times 100\\% = 20\\%$." },
+            { id: "12b", label: "(b) If the rate remains constant, find the selling price in 2025 ($) (to nearest integer).", steps: "3 years elapsed: Price $= 6400 \\times (1 - 0.20)^3 = 3276.8 \\approx 3277$." },
+            { id: "12c", label: "(c) Find the total accumulated depreciation from 2022 to 2025 ($).", steps: "Total depreciation $= 6400 - 3277 = 3123$." }
+          ]
+        },
+        {
+          id: 13,
+          scenario: "A professional DSLR camera was valued at $30,000 at the beginning of 2024. Its value depreciates by 10% every half-year.",
+          parts: [
+            { id: "13a", label: "(a) Find the camera's value after half a year ($).", steps: "Value after 6 months $= 30000 \\times (1 - 0.10) = 27000$." },
+            { id: "13b", label: "(b) Find its value after 2 years (4 half-year periods) ($).", steps: "Value after 4 periods $= 30000 \\times (1 - 0.10)^4 = 19683$." },
+            { id: "13c", label: "(c) Find the total accumulated depreciation over these 2 years ($).", steps: "Total depreciation $= 30000 - 19683 = 10317$." }
+          ]
+        },
+        {
+          id: 14,
+          scenario: "A trading firm bought a color photocopier for $80,000. Its estimated resale value after one year is $64,000.",
+          parts: [
+            { id: "14a", label: "(a) Find the depreciation amount in the first year ($).", steps: "Year 1 depreciation $= 80000 - 64000 = 16000$." },
+            { id: "14b", label: "(b) Find the first year's depreciation rate (%).", steps: "Depreciation rate $= \\frac{16000}{80000} \\times 100\\% = 20\\%$." },
+            { id: "14c", label: "(c) If straight-line depreciation of $16,000/year is applied, find the value after 4 years ($).", steps: "Value $= 80000 - (16000 \\times 4) = 16000$." },
+            { id: "14d", label: "(d) If reducing balance depreciation of 20%/year is applied, find the value after 4 years ($).", steps: "Value $= 80000 \\times (1 - 0.20)^4 = 32768$." }
+          ]
+        },
+        {
+          id: 15,
+          scenario: "A factory acquired an automated printing press for $500,000. In Year 1, it depreciated by 5% per quarter; thereafter, it depreciates by 10% per year.",
+          parts: [
+            { id: "15a", label: "(a) Find the value after 6 months (2 quarters) ($).", steps: "Value $= 500000 \\times (1 - 0.05)^2 = 451250$." },
+            { id: "15b", label: "(b) Find the value after 1 year (4 quarters) ($) (to nearest integer).", steps: "Value $= 500000 \\times (1 - 0.05)^4 = 407253.125 \\approx 407253$." },
+            { id: "15c", label: "(c) Find the value after 2 years ($) (to nearest integer).", steps: "Value $= 407253.125 \\times (1 - 0.10) \\approx 366528$." }
+          ]
+        },
+        {
+          id: 16,
+          scenario: "Mr. Ho's car has a current trade-in value of $102,400. Over the past 3 years, it depreciated at a constant reducing balance rate of 20% annually.",
+          parts: [
+            { id: "16a", label: "(a) Find the original purchase price of the car 3 years ago ($).", steps: "$P(1 - 0.20)^3 = 102400 \\implies P(0.512) = 102400 \\implies P = 200000$." },
+            { id: "16b", label: "(b) If it continues to depreciate at 20% per year, find its value 2 years from now ($).", steps: "Value $= 102400 \\times (1 - 0.20)^2 = 65536$." },
+            { id: "16c", label: "(c) Calculate the total percentage of depreciation over the entire 5-year period (%).", steps: "Total depreciation $= 200000 - 65536 = 134464$. Rate $= \\frac{134464}{200000} \\times 100\\% = 67.2\\%$." }
+          ]
+        }
+      ]
+    }
+  };
+
+  function changeLanguage(lang) {
+    currentLang = lang;
+    const t = content[currentLang];
+    document.getElementById('app-title').textContent = t.appTitle;
+    document.getElementById('app-subtitle').textContent = t.appSubtitle;
+    document.getElementById('lbl-lang').textContent = t.lblLang;
+    document.getElementById('lbl-mode').textContent = t.lblMode;
+    document.getElementById('start-btn').textContent = t.startBtn;
+    document.getElementById('lbl-progress').textContent = t.lblProgress;
+    document.getElementById('finish-btn').textContent = t.finishBtn;
+
+    const modeSelect = document.getElementById('mode-select');
+    modeSelect.options[0].text = t.modeExercise;
+    modeSelect.options[1].text = t.modeQuiz;
+  }
+
+  function renderQuestions() {
+    const t = content[currentLang];
+    const container = document.getElementById('questions-container');
+    container.innerHTML = '';
+
+    // 1. Render MCQs (1 - 8)
+    t.mcqQuestions.forEach(q => {
+      const card = document.createElement('div');
+      card.className = 'question-card';
+      card.id = `card-${q.id}`;
+
+      let optionsHtml = '';
+      q.options.forEach((optText, idx) => {
+        const key = q.keys[idx];
+        optionsHtml += `
+          <label class="option-label" id="lbl-opt-${q.id}-${key}">
+            <input type="radio" name="ans-${q.id}" value="${key}" id="opt-${q.id}-${key}" onchange="handleMcqSelect(${q.id})">
+            <span><strong>${key}.</strong> &nbsp; ${optText}</span>
+          </label>
+        `;
+      });
+
+      card.innerHTML = `
+        <div class="question-title">${q.id}. ${q.q}</div>
+        <div class="options-grid">${optionsHtml}</div>
+        <div class="input-row" id="row-btn-${q.id}" style="${currentMode === 'quiz' ? 'display:none;' : ''}">
+          <button class="submit-btn" id="btn-${q.id}" onclick="submitIndividual('${q.id}', 'radio', 'fb-${q.id}', 'steps-${q.id}', 'btn-${q.id}')">${t.submitItem}</button>
+        </div>
+        <div id="fb-${q.id}" class="feedback"></div>
+        <div id="steps-${q.id}" class="steps">
+          <strong>${t.stepsPrefix}</strong><br>${q.steps}
+        </div>
+      `;
+      container.appendChild(card);
+    });
+
+    // 2. Render Structural Questions (9 - 16)
+    t.structuralQuestions.forEach(sq => {
+      const card = document.createElement('div');
+      card.className = 'question-card';
+      card.id = `card-${sq.id}`;
+
+      let partsHtml = '';
+      sq.parts.forEach(part => {
+        partsHtml += `
+          <div class="sub-part" id="part-${part.id}">
+            <div class="sub-title">${part.label}</div>
+            <div class="input-row">
+              <input type="text" id="ans-${part.id}" placeholder="${currentLang === 'zh' ? '輸入答案' : 'Enter answer'}" autocomplete="off" oninput="handleTextInput('${part.id}')">
+              <button class="submit-btn" id="btn-${part.id}" style="${currentMode === 'quiz' ? 'display:none;' : ''}" onclick="submitIndividual('${part.id}', 'text', 'fb-${part.id}', 'steps-${part.id}', 'btn-${part.id}')">${t.submitItem}</button>
+            </div>
+            <div id="fb-${part.id}" class="feedback"></div>
+            <div id="steps-${part.id}" class="steps">
+              <strong>${t.stepsPrefix}</strong><br>${part.steps}
+            </div>
+          </div>
+        `;
+      });
+
+      card.innerHTML = `
+        <div class="question-title">${sq.id}. [${currentLang === 'zh' ? '結構題' : 'Structured Question'}]</div>
+        <div class="scenario-header">${sq.scenario}</div>
+        ${partsHtml}
+      `;
+      container.appendChild(card);
+    });
+
+    // Re-render KaTeX math notations
+    if (window.renderMathInElement) {
+      renderMathInElement(container, {
+        delimiters: [
+          {left: '$$', right: '$$', display: true},
+          {left: '$', right: '$', display: false}
+        ]
+      });
+    }
+  }
+
+  function handleMcqSelect(qId) {
+    if (currentMode === 'quiz') {
+      answeredKeys.add(String(qId));
+      updateProgress();
+    }
+  }
+
+  function handleTextInput(subId) {
+    if (currentMode === 'quiz') {
+      const val = document.getElementById(`ans-${subId}`).value.trim();
+      if (val !== '') {
+        answeredKeys.add(subId);
+      } else {
+        answeredKeys.delete(subId);
+      }
+      updateProgress();
+    }
+  }
+
+  function updateProgress() {
+    const t = content[currentLang];
+    document.getElementById('progress-text').textContent = `${answeredKeys.size} / ${totalItems} ${currentLang === 'zh' ? '完成' : 'answered'}`;
+    const finishBtn = document.getElementById('finish-btn');
+    if (currentMode === 'quiz') {
+      finishBtn.disabled = (answeredKeys.size < totalItems);
+    }
+  }
+
+  function startQuiz() {
+    currentMode = document.getElementById('mode-select').value;
+    document.getElementById('start-screen').style.display = 'none';
+    document.getElementById('quiz-screen').style.display = 'block';
+
+    answeredKeys.clear();
+    score = 0;
+    renderQuestions();
+    updateProgress();
+
+    // In Exercise mode, enable the finish button at all times
+    document.getElementById('finish-btn').disabled = (currentMode === 'quiz');
+
+    // Timer
+    if (timerInterval) clearInterval(timerInterval);
+    secondsElapsed = 0;
+    updateTimerDisplay();
+    timerInterval = setInterval(() => {
+      secondsElapsed++;
+      updateTimerDisplay();
+    }, 1000);
+  }
+
+  function updateTimerDisplay() {
+    const t = content[currentLang];
+    document.getElementById('timer-display').textContent = `${t.timeLabel}: ${secondsElapsed}${t.secLabel}`;
+  }
+
+  // Individual Submit (Exercise Mode)
+  function submitIndividual(itemId, type, fbId, stepsId, btnId) {
+    const t = content[currentLang];
+    const fbEl = document.getElementById(fbId);
+    const stepsEl = document.getElementById(stepsId);
+    const btnEl = document.getElementById(btnId);
+
+    let studentAns = '';
+    if (type === 'radio') {
+      const checked = document.querySelector(`input[name="ans-${itemId}"]:checked`);
+      if (!checked) {
+        alert(t.emptyAlert);
+        return;
+      }
+      studentAns = checked.value;
+      // Lock radios
+      document.querySelectorAll(`input[name="ans-${itemId}"]`).forEach(r => r.disabled = true);
+    } else {
+      const inputEl = document.getElementById(`ans-${itemId}`);
+      studentAns = inputEl.value.trim().replace(/,/g, '');
+      if (studentAns === '') {
+        alert(t.emptyAlert);
+        return;
+      }
+      inputEl.disabled = true;
+    }
+
+    btnEl.disabled = true;
+    answeredKeys.add(String(itemId));
+    updateProgress();
+
+    const correct = quizAnswers[itemId];
+    const isCorrect = (type === 'radio') 
+      ? (studentAns.toUpperCase() === correct.toUpperCase())
+      : (Math.abs(parseFloat(studentAns) - parseFloat(correct)) < 0.1);
+
+    if (isCorrect) {
+      score++;
+      fbEl.textContent = t.correctText;
+      fbEl.className = 'feedback correct';
+    } else {
+      fbEl.textContent = `${t.incorrectText} (${currentLang === 'zh' ? '正確答案' : 'Answer'}: ${correct})`;
+      fbEl.className = 'feedback incorrect';
+    }
+    stepsEl.style.display = 'block';
+  }
+
+  // Finish Quiz (Bulk evaluation & Grading)
+  function finishQuiz() {
+    clearInterval(timerInterval);
+    const t = content[currentLang];
+
+    if (currentMode === 'quiz') {
+      score = 0;
+      // Evaluate all MCQs
+      for (let i = 1; i <= 8; i++) {
+        const checked = document.querySelector(`input[name="ans-${i}"]:checked`);
+        const userVal = checked ? checked.value : '';
+        const isCorr = (userVal.toUpperCase() === quizAnswers[i]);
+        if (isCorr) score++;
+
+        const fb = document.getElementById(`fb-${i}`);
+        fb.textContent = isCorr ? t.correctText : `${t.incorrectText} (${currentLang === 'zh' ? '正確答案' : 'Answer'}: ${quizAnswers[i]})`;
+        fb.className = `feedback ${isCorr ? 'correct' : 'incorrect'}`;
+        document.getElementById(`steps-${i}`).style.display = 'block';
+        document.querySelectorAll(`input[name="ans-${i}"]`).forEach(r => r.disabled = true);
+      }
+
+      // Evaluate all Structural questions
+      const structIds = [
+        "9a", "9b", "9c",
+        "10a", "10b",
+        "11a", "11b", "11c",
+        "12a", "12b", "12c",
+        "13a", "13b", "13c",
+        "14a", "14b", "14c", "14d",
+        "15a", "15b", "15c",
+        "16a", "16b", "16c"
+      ];
+      structIds.forEach(id => {
+        const inp = document.getElementById(`ans-${id}`);
+        const userVal = inp.value.trim().replace(/,/g, '');
+        const correct = quizAnswers[id];
+        const isCorr = (userVal !== '' && Math.abs(parseFloat(userVal) - parseFloat(correct)) < 0.1);
+        if (isCorr) score++;
+
+        const fb = document.getElementById(`fb-${id}`);
+        fb.textContent = isCorr ? t.correctText : `${t.incorrectText} (${currentLang === 'zh' ? '正確答案' : 'Answer'}: ${correct})`;
+        fb.className = `feedback ${isCorr ? 'correct' : 'incorrect'}`;
+        document.getElementById(`steps-${id}`).style.display = 'block';
+        inp.disabled = true;
+      });
+    }
+
+    // Calculate Grade Matrix
+    const percentage = Math.round((score / totalItems) * 100);
+    let gradeWord = '';
+    let bannerClass = '';
+
+    if (percentage === 100) {
+      gradeWord = t.grades.good;
+      bannerClass = 'grade-good';
+    } else if (percentage >= 75) {
+      gradeWord = t.grades.nice;
+      bannerClass = 'grade-nice';
+    } else if (percentage >= 40) {
+      gradeWord = t.grades.ok;
+      bannerClass = 'grade-ok';
+    } else {
+      gradeWord = t.grades.tryagain;
+      bannerClass = 'grade-tryagain';
+    }
+
+    const banner = document.getElementById('score-banner');
+    banner.className = bannerClass;
+    banner.innerHTML = `
+      <div>${currentLang === 'zh' ? '測驗成績' : 'Final Result'}: <strong>${score} / ${totalItems}</strong> (${percentage}%) — ${gradeWord}</div>
+      <button class="restart-btn" onclick="restartApp()">${t.restartBtn}</button>
+    `;
+    banner.style.display = 'block';
+
+    document.getElementById('finish-btn').disabled = true;
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  // Full Application State Reset
+  function restartApp() {
+    clearInterval(timerInterval);
+    score = 0;
+    secondsElapsed = 0;
+    answeredKeys.clear();
+
+    document.getElementById('score-banner').style.display = 'none';
+    document.getElementById('quiz-screen').style.display = 'none';
+    document.getElementById('start-screen').style.display = 'block';
+  }
+</script>
+
+</body>
+</html>
